@@ -5,7 +5,7 @@
 
 Fünftes Stück der **Netzwerkanalyse-Reihe** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“, im Ausbreitungs-Arm der Auftakt; Zusammenfluss aus der [Demo zu Kaskaden](https://sebastianhanisch-kaskaden-demo.streamlit.app/) (Ausbreitung), der [Zentralitäts-Demo](https://sebastianhanisch-centrality-demo.streamlit.app/) (Grad, Nähe, Betweenness) und der [k-Kern-Demo](https://sebastianhanisch-k-core-demo.streamlit.app/) (Kernzahl, Stück 1). Anders als die Fall-Demos zeigt sie **ein** Problem an einem wachsenden Beispiel: einem Netz von Subunternehmern und Lieferanten (synthetisch; dazu das echte Link-Netz von sebastianhanisch.net), in dem eine Störmeldung oder ein Verfahrenswechsel möglichst viele Betriebe erreichen soll, obwohl nur *k* Betriebe direkt informiert werden.
 
-Jeder Informierte gibt die Nachricht an jeden Partner mit derselben Wahrscheinlichkeit *p* weiter (**Independent Cascade**). Die Demo stellt **Greedy** (Kempe, Kleinberg, Tardos 2003, mit der Beschleunigung CELF) den einfachen Auswahlregeln gegenüber: Grad, Nähe, Betweenness, PageRank, Kernzahl, Degree Discount, Single Discount und Zufall.
+Jeder Informierte gibt die Nachricht an jeden Partner mit derselben Wahrscheinlichkeit *p* weiter (**Independent Cascade**). Die Demo stellt **Greedy** (Kempe, Kleinberg, Tardos 2003, mit der Beschleunigung CELF) den einfachen Auswahlregeln gegenüber: Grad, Nähe (Closeness), Betweenness, PageRank, Kernzahl, Degree Discount, Single Discount und Zufall.
 
 ## Kernfrage
 
@@ -31,7 +31,7 @@ Ungerichtete Netze, jede Kante gibt mit gleicher Wahrscheinlichkeit *p* weiter, 
 | Baustein | Inhalt |
 |---|---|
 | **Netze** | Generatoren aus `k-core-demo` (Stück 1) als Kopie: Zufallsnetz, Potenzgesetz-Netz, skalenfrei, Verbünde, Ring mit Abkürzungen, Gitter, Hubs am Rand; dazu das Link-Netz von sebastianhanisch.net (Schnappschuss vom 2026-09-30, alle Seiten) |
-| **Regeln** | Grad, Nähe, Betweenness (Brandes), PageRank, Kernzahl, Degree Discount, Single Discount (jeweils zehn zufällige Auflösungen der Gleichstände), Degree Discount mit „kleinster Index“, Zufall (30 Ziehungen) |
+| **Regeln** | Grad, Nähe (Closeness), Betweenness (Brandes), PageRank, Kernzahl, Degree Discount, Single Discount (jeweils zehn zufällige Auflösungen der Gleichstände), Degree Discount mit „kleinster Index“, Zufall (30 Ziehungen) |
 | **Experiment 1** | Spread geteilt durch den Spread von Greedy über k und Netztypen |
 | **Experiment 2** | mittlerer Abstand der Starter und Redundanz (Spread der Menge geteilt durch die Summe der Einzelspreads) für Greedy, Grad und Nähe |
 | **Experiment 3** | Gewinn-Auswertungen von CELF gegen naives Greedy |

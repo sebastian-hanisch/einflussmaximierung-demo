@@ -44,7 +44,7 @@ RULES = tuple(m for m in METHODS if m != M_GREEDY)
 METHOD_HELP = {
     M_GREEDY: "Wählt nacheinander den Knoten mit dem größten Zuwachs an erwarteter Reichweite (Kempe, Kleinberg, Tardos 2003), gerechnet auf festen Schnappschüssen.",
     M_DEGREE: "Die k Knoten mit den meisten Kontakten.",
-    M_CLOSENESS: "Die k Knoten mit der größten Nähe (kleinster mittlerer Abstand zu allen).",
+    M_CLOSENESS: "Die k Knoten mit der größten Nähe (Closeness; kleinster mittlerer Abstand zu allen).",
     M_BETWEENNESS: "Die k Knoten, über die die meisten kürzesten Wege laufen.",
     M_PAGERANK: "Die k Knoten mit dem größten PageRank (Dämpfung 0,85).",
     M_CORE: "Die k Knoten mit der größten Kernzahl (Stück 1 der Reihe).",
