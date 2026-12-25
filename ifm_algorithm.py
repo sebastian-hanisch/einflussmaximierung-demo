@@ -3,8 +3,8 @@ Single Discount), Abstand und Überlappung der Starter, exakter Spread durch Auf
 
 Modell: auf einem ungerichteten Netz gibt jeder Informierte die Nachricht an jeden Nachbarn mit gleicher Wahrscheinlichkeit p weiter, jede Kante bekommt genau eine Chance (Independent Cascade,
 Kempe, Kleinberg, Tardos 2003). Das ist gleichbedeutend mit Erreichbarkeit im Netz, in dem jede Kante unabhängig mit Wahrscheinlichkeit p bleibt (Schnappschuss): der erwartete Spread einer
-Menge S ist die mittlere Größe der Vereinigung der Zusammenhangskomponenten ihrer Knoten. Greedy rechnet auf festen Trainings-Schnappschüssen (NewGreedyIC, Chen, Wang, Yang 2009), bewertet
-wird auf unabhängigen.
+Menge S ist die mittlere Größe der Vereinigung der Zusammenhangskomponenten ihrer Knoten. Greedy rechnet auf festen Trainings-Schnappschüssen (vereinfacht, in Anlehnung an NewGreedyIC
+von Chen, Wang, Yang 2009, die in jeder Runde neu ziehen), bewertet wird auf unabhängigen.
 
 Netze sind Nachbarlisten `adj` (Tupel von sortierten Tupeln, Knoten 0 bis n - 1, ungerichtet). Zufall nur über `numpy.random.default_rng(Seed)`."""
 

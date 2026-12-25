@@ -11,6 +11,7 @@ import pytest
 import ifm_algorithm as A
 import ifm_constants as C
 import ifm_evaluation as ev
+from ifm_scenario import make_instance
 
 SW = C.SWEEP_SEEDS
 K = C.CURVE_KS
@@ -156,3 +157,26 @@ def test_estimator_noise_is_visible():
     grid = _curves(3)[C.T_GRID]
     assert ev.ratio_at(grid, C.M_CLOSENESS, 1) > 0.97                                                              # die Nähe ist für einen einzelnen Starter gleichwertig bis marginal besser
     assert max(max(row["ratios"][m]) for row in _curves(15).values() for m in C.RULES) < 1.06                      # nie deutlich über 1
+
+
+# --- Sätze zu H1, Degree Discount und skalenfreiem Netz --------------------------------------------------------------------------------------------
+
+
+def test_no_rule_is_more_than_1_2_percent_above_greedy_at_weak_and_strong_spread():
+    for strength in (3, 15):
+        assert max(max(row["ratios"][m]) for row in _curves(strength).values() for m in C.RULES) < 1.012, strength
+
+
+def test_transmission_probability_in_the_measurement_series_goes_up_to_about_0_37():
+    ps = [ev.prepare(make_instance(typ, 250, 6, s, layout=False).adj, 15, s, train=1, evaluate=1).p for typ in C.GENERATED_TYPES for s in SW]
+    assert round(max(ps), 2) == 0.37
+
+
+def test_transmission_probability_can_exceed_one_half_with_the_sliders():
+    inst = make_instance(C.T_POWER, C.DEFAULT_N, C.C_MIN, C.DEFAULT_SEED, layout=False)
+    assert ev.prepare(inst.adj, C.STRENGTH_MAX, C.DEFAULT_SEED, train=1, evaluate=1).p > 0.5
+
+
+def test_the_scale_free_network_adds_c_half_edges_per_new_node():
+    inst = make_instance(C.T_BA, C.DEFAULT_N, 6, C.DEFAULT_SEED, layout=False)
+    assert inst.m == 6 + 3 * (C.DEFAULT_N - 4) and min(len(a) for a in inst.adj) >= 3

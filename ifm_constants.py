@@ -20,7 +20,7 @@ NAV_PAGES = ("index.html", "kontakt.html")
 C_MEANING = {
     T_RANDOM: "mittlerer Grad des Zufallsnetzes",
     T_POWER: "mittlerer Grad (Gradfolge mit Potenzgesetz-Exponent 2,5, Konfigurationsmodell)",
-    T_BA: "zwei Kanten je neuem Knoten, also m = c / 2 gerundet (jeder Knoten hat mindestens m Nachbarn)",
+    T_BA: "jeder neue Knoten bringt m = c / 2 Kanten (gerundet, mindestens 1; bei c = 6 also 3); jeder Knoten hat mindestens m Nachbarn",
     T_COMMUNITIES: "mittlerer Grad; 80 % der Kanten bleiben im eigenen Verbund (6 Verbünde)",
     T_RING: "Nachbarn auf dem Ring (c gerade gerundet), dazu Abkürzungen mit 5 % je Ringkante",
     T_GRID: "Nachbarschaft: unter 6 vier Nachbarn, 6 bis 7 mit einer Diagonale, ab 8 mit beiden Diagonalen",

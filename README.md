@@ -20,11 +20,11 @@ Jeder Informierte gibt die Nachricht an jeden Partner mit derselben Wahrscheinli
 - **Gleichstandsregel als Fehlerquelle:** Degree Discount mit der Regel „kleinste Knotennummer“ verliert im Gitter 23 bis 26 Prozentpunkte gegenüber zufälliger Auflösung. Die Demo löst Gleichstände zufällig auf (Mittel über zehn Ziehungen) und zeigt die Index-Regel als eigenes Verfahren.
 - **Greedy liefert keine eindeutige Menge:** acht Läufe auf frischen Schnappschüssen ergeben acht verschiedene Mengen mit fast gleichem Spread.
 - **Mittlerer Abstand über verbundene Paare:** nicht erreichbare Paare (Link-Netz: der einzige Knoten ohne Verlinkung) zählen nicht mit.
-- **Stand der Technik nur als Einordnung:** Reverse-Influence-Sampling (TIM+, IMM) rechnet heute große Netze; die Demo zeigt die Lehrfassung mit Schnappschüssen.
+- **Große Netze nur als Einordnung:** Verfahren mit Reverse-Influence-Sampling, etwa TIM+ (Tang, Xiao, Shi 2014), rechnen Netze mit Millionen Knoten; die Demo zeigt die Lehrfassung mit Schnappschüssen.
 
 ## Modell
 
-Ungerichtete Netze, jede Kante gibt mit gleicher Wahrscheinlichkeit *p* weiter, jede Kante bekommt genau eine Chance. Das ist gleichbedeutend mit Erreichbarkeit im Netz, in dem jede Kante unabhängig mit Wahrscheinlichkeit *p* **bleibt** (Schnappschuss); der erwartete **Spread** einer Startmenge ist die mittlere Größe der Vereinigung der Zusammenhangskomponenten ihrer Knoten. Statt *p* stellt man die **Ausbreitungsstärke** ein, den Anteil der Knoten, den ein zufälliger **einzelner** Starter im Mittel erreicht; *p* wird per Bisektion berechnet. Greedy rechnet auf **300** festen Trainings-Schnappschüssen (NewGreedyIC, Chen, Wang, Yang 2009), jede Auswahl wird auf **600** davon unabhängigen bewertet. **CELF** liefert dieselbe Auswahl mit weniger Gewinn-Auswertungen. Formeln und Literatur stehen im 📐-Expander der App.
+Ungerichtete Netze, jede Kante gibt mit gleicher Wahrscheinlichkeit *p* weiter, jede Kante bekommt genau eine Chance. Das ist gleichbedeutend mit Erreichbarkeit im Netz, in dem jede Kante unabhängig mit Wahrscheinlichkeit *p* **bleibt** (Schnappschuss); der erwartete **Spread** einer Startmenge ist die mittlere Größe der Vereinigung der Zusammenhangskomponenten ihrer Knoten. Statt *p* stellt man die **Ausbreitungsstärke** ein, den Anteil der Knoten, den ein zufälliger **einzelner** Starter im Mittel erreicht; *p* wird per Bisektion berechnet. Greedy rechnet auf **300** festen Trainings-Schnappschüssen (vereinfacht, in Anlehnung an NewGreedyIC von Chen, Wang, Yang 2009: dort werden in jeder Runde neue Netze gezogen), jede Auswahl wird auf **600** davon unabhängigen bewertet. **CELF** liefert dieselbe Auswahl mit weniger Gewinn-Auswertungen. Formeln und Literatur stehen im 📐-Expander der App.
 
 ## Methodik
 
@@ -51,7 +51,7 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 | **Hubs am Rand: wie hängt der Verlust von k ab?** (15 %, Gradregel) | k = 1: **0,46**, k = 3: 0,86, k = 5: 0,99, k = 10: 0,98; die Kernzahl-Regel: k = 1: 1,00, k = 20: 0,68 (sie wählt zunächst die Kerne, später Randknoten) |
 | **Wie viel verliert Degree Discount durch die Gleichstandsregel?** (k = 10) | Gitter: zufällige Auflösung 0,89 / 0,93 (3 % / 15 %), „kleinste Knotennummer“ **0,63 / 0,70**; Ring bei 15 %: 0,93 gegen 0,91 |
 | **Wählt Greedy Starter weiter auseinander?** (k = 10, 15 %; mittlerer Abstand / Redundanz: Greedy gegen Grad gegen Nähe) | **Potenzgesetz-Netz 3,7 / 0,38 gegen 1,4 / 0,11 gegen 1,3 / 0,11**; skalenfrei 3,0 / 0,24 gegen 1,6 / 0,13; Zufallsnetz 3,1 / 0,24 gegen 2,4 / 0,20; Ring 5,6 gegen 3,7 gegen 2,5; Gitter 9,9 gegen 7,8 gegen **1,7** (Nähe, Redundanz 0,17); Hubs am Rand 3,7 / 0,35 gegen 2,4 / 0,19 gegen **1,3 / 0,10** |
-| **Wie viel spart CELF?** (Ausbreitungsstärke 10 %, k = 10 und 20) | **53 % bis 87 %** der Gewinn-Auswertungen bei **gleicher** Auswahl in allen Netzen: Zufallsnetz 1 149 statt 2 455 (k = 10) und 1 486 statt 4 810 (k = 20), Potenzgesetz 593 und 687, Hubs am Rand 638 und **648 statt 4 810** |
+| **Wie viel spart CELF?** (Ausbreitungsstärke 10 %, k = 10 und 20) | CELF spart **53 % bis 87 %** der Gewinn-Auswertungen bei **gleicher** Auswahl in allen Netzen: Zufallsnetz 1 149 statt 2 455 (k = 10) und 1 486 statt 4 810 (k = 20), Potenzgesetz 593 und 687, Hubs am Rand 638 und **648 statt 4 810** |
 | **Garantie gegen Wirklichkeit** (40 kleine Zufallsnetze, n = 7 bis 9, exakter Spread bei p = 0,5, k = 2 und 3) | Greedy erreicht im Median **99,3 %** des Optimums, mindestens **92,2 %**, und trifft das Optimum in **29 von 80** Fällen; die Garantie 1 − 1/e = 63,2 % liegt weit darunter (auf diesen kleinen Netzen; für große Netze nicht gemessen) |
 | **Ist die Auswahl von Greedy eindeutig?** (Zufallsnetz, k = 10, acht Läufe auf frischen Schnappschüssen) | **Nein:** bei 50 wie bei 300 Trainings-Schnappschüssen **8 von 8 verschiedene Mengen**, aber der Spread streut um nur 2,5 bzw. 1,8 Knoten (Median 98,8 bzw. 100,0 von 250) |
 | **Standardnetz** (Zufallsnetz, n = 150, c = 6, Seed 35, Ausbreitungsstärke 10 %, k = 5) | 450 Kanten, p = 0,191; Greedy 52,1 Knoten (Standardfehler 0,7); Degree Discount 100 %, Kernzahl 90 %, Zufall 86 %; mittlerer Abstand der Starter 2,4, Redundanz 0,45; Gewinn-Auswertungen 740 (naiv) gegen 518 (CELF) |
@@ -64,7 +64,7 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 
 | | Hypothese | Ergebnis |
 |---|---|---|
-| H1 | Greedy ist die beste der getesteten Auswahlregeln | ✅ im Median über acht Netze liegt keine Regel mehr als 1,1 % über Greedy (Schätzrauschen, bewertet auf unabhängigen Schnappschüssen); optimal ist Greedy nicht (Experiment 4: Optimum in 29 von 80 Fällen) |
+| H1 | Keine der getesteten Auswahlregeln liegt nennenswert über Greedy | ✅ im Median über acht Netze liegt bei Ausbreitungsstärke 3 % und 15 % und k = 1, 2, 3, 5, 10, 15, 20 keine Regel mehr als 1,2 % über Greedy (Schätzrauschen, bewertet auf unabhängigen Schnappschüssen); optimal ist Greedy nicht (Experiment 4: Optimum in 29 von 80 Fällen) |
 | H2 | Die Gradregel liegt nahe bei Greedy | ⚠ in 5 von 7 (3 %) bzw. 3 von 7 (15 %) Netztypen bei mindestens 0,95; Ring, Gitter und Potenzgesetz-Netz bei hoher Ausbreitung 0,87 bis 0,92 |
 | H3 | Die Nähe ist auch bei mehreren Startern gut | ❌ in Gitter und Ring klar die schlechteste Regel, bei Hubs am Rand gleichauf mit Kernzahl und Zufall (3 %: 0,69): sie wählt benachbarte Knoten |
 | H4 | Greedy verteilt die Starter weiter | ✅ Abstand 3,0 bis 9,9 gegen 1,4 bis 7,8 nach Grad; Redundanz 0,24 bis 0,39 gegen 0,11 bis 0,31 |
@@ -82,7 +82,8 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 - **Schätzung mit Schnappschüssen:** Standardfehler etwa ein bis zwei Knoten, Verhältnisse knapp über 1 sind Rauschen.
 - **Synthetische Netze** bei n = 250 (live n ≤ 250), Mediane über acht feste Netze; die Streuung der Verhältnisse zwischen den Netzen ist nicht ausgewiesen. Das Link-Netz ist ein Sonderfall (die Startseite ist mit allen Seiten verlinkt).
 - **Garantie-Experiment nur auf winzigen Netzen** (n = 7 bis 9), weil der exakte Spread eine Aufzählung braucht.
-- **Literatur:** die bibliografischen Angaben im 📐-Expander sind bereits in früheren Stücken der Reihe nachgeschlagen (Kempe u. a., Leskovec u. a., Kitsak u. a., Tang u. a.); die Formel von Degree Discount stammt aus dem Originaltext von Chen, Wang, Yang (2009), die Arbeiten selbst sind nicht vollständig gelesen.
+- **Degree Discount außerhalb seiner Herleitung:** Chen, Wang, Yang leiten die Formel für kleine *p* her (Theorem 2). In den Messreihen liegt *p* bis etwa 0,37, mit den Reglern auch über 0,5; dort ist die Regel eine Heuristik ohne diese Herleitung.
+- **Literatur** (Angaben im 📐-Expander): gelesen sind die hier benutzten Teile von Kempe, Kleinberg, Tardos (Zeitschriftenfassung Theory of Computing 11, 2015: Greedy-Garantie Theorem 4.2 nach Nemhauser, Wolsey, Fisher; Submodularität Theorem 4.5), Leskovec u. a. (CELF), Chen, Wang, Yang (NewGreedyIC, Degree Discount), Kitsak u. a. (arXiv-Fassung: Kernzahl und Abstand der Starter) und Tang u. a. (arXiv-Fassung: Einleitung).
 
 ## Verifikation
 
@@ -118,7 +119,7 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 
 ## Bewusst nicht umgesetzt
 
-- **Reverse-Influence-Sampling** (TIM+, IMM, OPIM): der Stand der Technik für große Netze, hier nur als Einordnung (möglicher Ausbau, gelb).
+- **Reverse-Influence-Sampling** (z. B. TIM+, Tang, Xiao, Shi 2014): für große Netze, hier nur als Einordnung (möglicher Ausbau, gelb).
 - **Linear-Threshold-Modell, Gewichte, Richtungen, Kosten je Betrieb:** eigene Fragen; die Schwellenmodelle kommen in Stück 6.
 - **Lernbasierte Löser** (Graph-Netze für Einflussmaximierung): Güte gegen Greedy umstritten, hier nicht gemessen.
 - **Mehr als 20 Starter und Netze über 250 Knoten live:** die Schnappschuss-Rechnung wächst linear in den Läufen, die Betweenness in n · m.

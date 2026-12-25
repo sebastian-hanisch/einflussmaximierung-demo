@@ -289,7 +289,7 @@ st.markdown(
 | **Gleichstände** | Auf regelmäßigen Netzen (Gitter, Ring) haben viele Knoten denselben Wert. Die Regeln lösen sie zufällig auf (Mittel über zehn Ziehungen); mit „kleinste Knotennummer“ verliert Degree Discount dort bis zu 26 Prozentpunkte. | – |
 | **Keine Kosten je Betrieb** | Alle Starter kosten gleich viel. Mit Kosten gilt die Garantie von Greedy nicht mehr in dieser Form (Leskovec u. a. 2007 geben eine Variante an). | – |
 | **Synthetische Netze** | Die Zahlen gelten für diese Netztypen bei diesen Größen (Median über feste Netze). Das Link-Netz ist ein Sonderfall: die Startseite ist mit allen Seiten verlinkt, ein Starter erreicht fast alles. | Stück 7 (Eindämmung) |
-| **Stand der Technik** | Für große Netze rechnet man heute mit Reverse-Influence-Sampling (TIM+, IMM) statt mit Schnappschüssen und CELF; die Demo zeigt die Lehrfassung. | – |
+| **Große Netze** | Dafür gibt es Verfahren mit Reverse-Influence-Sampling (etwa TIM+, Tang, Xiao, Shi 2014) statt Schnappschüssen und CELF; die Demo zeigt die Lehrfassung. | – |
 """
 )
 
@@ -343,6 +343,8 @@ gegenüber dem Optimum $S^*$.
 
 $$dd_v = d_v - 2\, t_v - (d_v - t_v)\, t_v\, p$$
 
+Hergeleitet ist die Formel für kleine $p$ (Theorem 2 dort); bei größerem $p$ (mit den Reglern auch über 0,5) ist sie eine Heuristik ohne diese Herleitung.
+
 **Redundanz** einer Menge $S$ (1 = die Reichweiten überlappen nicht):
 
 $$\rho(S) = \frac{\sigma(S)}{\sum_{v \in S} \sigma(\{v\})}$$
@@ -350,7 +352,7 @@ $$\rho(S) = \frac{\sigma(S)}{\sum_{v \in S} \sigma(\{v\})}$$
 **Literatur.**
 - Kempe, D., Kleinberg, J., Tardos, É. (2003): *Maximizing the spread of influence through a social network.* KDD 2003, 137–146.
 - Leskovec, J., Krause, A., Guestrin, C., Faloutsos, C., VanBriesen, J., Glance, N. (2007): *Cost-effective outbreak detection in networks.* KDD 2007. (CELF)
-- Chen, W., Wang, Y., Yang, S. (2009): *Efficient influence maximization in social networks.* KDD 2009. (NewGreedy, Degree Discount)
+- Chen, W., Wang, Y., Yang, S. (2009): *Efficient influence maximization in social networks.* KDD 2009. (NewGreedyIC, hier vereinfacht: feste Schnappschüsse statt neuer je Runde; Degree Discount)
 - Kitsak, M. u. a. (2010): *Identification of influential spreaders in complex networks.* Nature Physics 6, 888–893. (Kernzahl und Abstand der Starter)
 - Tang, Y., Xiao, X., Shi, Y. (2014): *Influence maximization: near-optimal time complexity meets practical efficiency.* SIGMOD 2014. (TIM/TIM+, Reverse-Influence-Sampling)
         """
